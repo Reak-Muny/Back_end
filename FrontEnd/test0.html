@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      background-color: #f8f9fa;
+    }
+
+    /* Sidebar */
+    #sidebar {
+      min-width: 220px;
+      max-width: 220px;
+      background: #343a40;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+    }
+
+    #sidebar a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      display: block;
+      border-left: 4px solid transparent;
+      margin-bottom: 5px;
+    }
+
+    #sidebar a.active {
+      background: #495057;
+      border-left-color: #0d6efd;
+    }
+
+    #sidebar a:hover {
+      background: #495057;
+    }
+
+    #main-content {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    table img {
+      width: 50px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <div class="container">
+      <!-- Logo + Text -->
+      <a class="navbar-brand" href="#" id="logo">
+        <img src="https://github.com/eaypanha/e-commerce-frontend/blob/main/unnamed.jpg?raw=true" alt="Logo"
+             style="width:48px; height:48px; object-fit:contain; border-radius:8px;">
+        <span class="ms-3 rainbow-text" style="font-size:1.25rem; letter-spacing:0.5px;">
+          Store
+        </span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#orders">Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="#login">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+        </ul>
+      </div>
+    </div>
+   <a href="#" class="active" id="nav-home">Home</a>
+  <a href="#" id="nav-items">Items</a>
+  <a href="#" id="nav-orders">Orders</a>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+  <!-- Home Page -->
+  <div id="home-page" class="page-section active">
+    <h2>Welcome to the Store Dashboard</h2>
+    <p class="lead">Use the sidebar to navigate between Items and Orders.</p>
+    <div class="mt-4">
+      <p>This is your Home page. You can put stats, charts, or any summary here.</p>
+    </div>
+  </div>
+  <!-- Items Page -->
+  <div id="items-page" class="page-section">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Items</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#itemModal">Add New Item</button>
+  </div>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Model</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Image</th>
+      </tr>
+    </thead>
+    <tbody id="items-tbody">
+      <!-- Items will be loaded here -->
+    </tbody>
+  </table>
+  </div>
+  <!-- Orders Page -->
+  <div id="orders-page" class="page-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Orders</h2>
+      <button class="btn btn-success">+ Add New Order</button>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Item ID</th>
+          <th>Qty</th>
+          <th>Tax ($)</th>
+          <th>Subtotal ($)</th>
+          <th>Total ($)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>101</td>
+          <td>5</td>
+          <td>2</td>
+          <td>16</td>
+          <td>160</td>
+          <td>176</td>
+          <td>
+            <button class="btn btn-sm btn-warning">Edit</button>
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>102</td>
+          <td>2</td>
+          <td>1</td>
+          <td>8</td>
+          <td>80</td>
+          <td>88</td>
+          <td>
+            <button class="btn btn-sm btn-warning">Edit</button>
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Add Item Modal -->
+<div class="modal fade" id="itemModal" tabindex="-1" aria-labelledby="itemModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form>
+        <div class="modal-header">
+          <h5 class="modal-title" id="itemModalLabel">Add New Item</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Item Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Model</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Save Item</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function(){
+    // Sidebar navigation switch
+    $('#nav-home').click(function(e){
+      e.preventDefault();
+      $('.page-section').removeClass('active');
+      $('#home-page').addClass('active');
+      $('#sidebar a').removeClass('active');
+      $(this).addClass('active');
+    });
+    $('#nav-items').click(function(e){
+      e.preventDefault();
+      $('.page-section').removeClass('active');
+      $('#items-page').addClass('active');
+      $('#sidebar a').removeClass('active');
+      $(this).addClass('active');
+    });
+    $('#nav-orders').click(function(e){
+      e.preventDefault();
+      $('.page-section').removeClass('active');
+      $('#orders-page').addClass('active');
+      $('#sidebar a').removeClass('active');
+      $(this).addClass('active');
+    });
+     
+  });
+</script>
+</body>
+</html>

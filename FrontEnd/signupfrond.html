@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Computer Shop</title>
+  <link rel="icon" type="image/png" href="https://github.com/eaypanha/e-commerce-frontend/blob/main/unnamed.jpg?raw=true" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    #bg-video { position: fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; animation: fadeIn 2s ease-in; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    body::before { content:""; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index:0; }
+    body { height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; color:white; }
+    .register-card { background: rgba(255,255,255,0.15); backdrop-filter: blur(15px); border-radius:20px; box-shadow:0 8px 32px rgba(0,0,0,0.2); padding:40px; width:100%; max-width:400px; z-index:1; animation: slideIn 0.8s ease forwards; }
+    .register-card h2 { font-weight:600; text-align:center; margin-bottom:1.5rem; }
+    .form-control { background: rgba(255,255,255,0.2); border:none; color:#fff; transition:0.3s; }
+    .form-control::placeholder { color:#eee; }
+    .form-control:focus { background: rgba(255,255,255,0.3); box-shadow:0 0 10px rgba(255,255,255,0.3); color:#fff; }
+    .btn-success { background: linear-gradient(90deg, #28a745, #00c851); border:none; transition: all 0.3s ease; }
+    .btn-success:hover { background: linear-gradient(90deg, #00c851, #28a745); transform: scale(1.03); }
+    a { color:#fff; text-decoration:underline; }
+    a:hover { color:#ddd; }
+    @keyframes slideIn { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+    .register-card img { border-radius:50%; box-shadow:0 4px 15px rgba(0,0,0,0.3); }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="neural-networks-ai.960x540.mp4" type="video/mp4">
+  </video>
+
+  <div class="register-card">
+    <!-- Logo -->
+    <div class="text-center mb-3">
+      <img src="https://github.com/eaypanha/e-commerce-frontend/blob/main/unnamed.jpg?raw=true" alt="Computer Shop Logo" width="80" />
+    </div>
+
+    <h2>Sign Up</h2>
+    <form id="formsignup">
+      <div class="mb-3">
+        <label for="signupName" class="form-label">Name</label>
+        <input type="text" class="form-control" name="name" id="name" placeholder="Enter your name" required>
+      </div>
+      <div class="mb-3">
+        <label for="signupEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="example@mail.com" required>
+      </div>
+      <div class="mb-3">
+        <label for="signupPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <div id="registerMessage" class="text-center mb-2"></div>
+      <button type="submit" class="btn btn-success w-100">Sign Up</button>
+      <p class="text-center mt-3 mb-0">
+        Already have an account? <a href="signinfrond.html">Login</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Signup Script -->
+  <script>
+$(document).ready(function(){
+  $('#formsignup').on('submit', function(e){
+    e.preventDefault(); // prevent default form submit
+    const formData = $(this).serialize();
+
+    // Show loading message
+    $('#registerMessage').html('<div class="text-info text-center">⏳ Signing up...</div>');
+
+    $.ajax({
+      url: 'http://127.0.0.1:8000/api/customer-signup', // Laravel route
+      type: 'POST',
+      data: formData,
+      success: function(response) {
+        if (response.status) {
+          // Success message
+          // Reset form
+          $('#formsignup')[0].reset();
+
+          // Save user info in localStorage
+          if (response.user) {
+            localStorage.setItem('user', JSON.stringify(response.user));
+          }
+
+          // Redirect immediately to homepage
+          window.location.href = 'homepage.html';
+        }
+      },
+      error: function(xhr) {
+        // Handle email conflict
+        if (xhr.status === 409) {
+          $('#registerMessage').html('<div class="alert alert-danger text-center">⚠ Email already exists!</div>');
+        } 
+        // Handle validation errors from Laravel (422)
+        else if (xhr.status === 422) {
+          let errors = xhr.responseJSON.errors;
+          let messages = [];
+          for (const field in errors) {
+            if (errors.hasOwnProperty(field)) {
+              messages.push(errors[field].join('<br>'));
+            }
+          }
+          $('#registerMessage').html('<div class="alert alert-danger text-center">' + messages.join('<br>') + '</div>');
+        } 
+        // Handle other errors
+        else {
+          const errorMsg = xhr.responseJSON?.message || 'Signup failed!';
+          $('#registerMessage').html('<div class="alert alert-danger text-center">' + errorMsg + '</div>');
+        }
+      }
+    });
+  });
+});
+  </script>
+</body>
+</html>
